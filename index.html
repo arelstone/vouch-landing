@@ -6,10 +6,13 @@
   <title>Vouch — one trust badge that follows you across every marketplace</title>
   <meta name="description" content="Buying or selling with a stranger? Vouch is a verified reputation badge that follows you across Vinted, Depop, Facebook Marketplace and more — so people can trust you on day one." />
 
-  <!-- Analytics: Plausible (privacy-friendly, GDPR-clean — fitting for this product).
-       Swap arelstone.github.io for your live domain, or remove this line to skip analytics.
-       Button clicks are tracked as the "Signup" goal via the data attribute on the CTA. -->
-  <script defer data-domain="arelstone.github.io" src="https://plausible.io/js/script.tagged-events.js"></script>
+  <!-- Privacy-friendly analytics by Plausible. The "Signup" goal is fired from the
+       form submit handler below (works with this script format). -->
+  <script async src="https://plausible.io/js/pa-_-KicxGGkRursd9vjstOg.js"></script>
+  <script>
+    window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+    plausible.init()
+  </script>
 
   <!-- Open Graph: this matters, the badge gets shared in chats -->
   <meta property="og:title" content="Vouch — your trust badge, everywhere you deal" />
@@ -152,7 +155,7 @@
         <input type="hidden" name="_subject" value="New Vouch waitlist signup" />
         <p style="display:none;"><label>Don't fill this out: <input name="_gotcha" /></label></p>
         <input type="email" name="email" placeholder="you@email.com" required aria-label="Email address" />
-        <button class="primary plausible-event-name=Signup" type="submit">Get my badge</button>
+        <button class="primary" type="submit">Get my badge</button>
       </form>
       <p class="reassure">Free at launch · No spam · We'll only email you when it's ready.</p>
 
@@ -243,11 +246,11 @@
     <section class="final">
       <h2>Be one of the first to carry your reputation</h2>
       <p class="sub">We're building it now. Get early access and help shape it.</p>
-      <form class="cta" action="https://formspree.io/f/mgobznba" method="POST">
+      <form class="cta" id="signup2" action="https://formspree.io/f/mgobznba" method="POST">
         <input type="hidden" name="_subject" value="New Vouch waitlist signup" />
         <p style="display:none;"><label>Don't fill this out: <input name="_gotcha" /></label></p>
         <input type="email" name="email" placeholder="you@email.com" required aria-label="Email address" />
-        <button class="primary plausible-event-name=Signup" type="submit">Get my badge</button>
+        <button class="primary" type="submit">Get my badge</button>
       </form>
     </section>
 
@@ -261,6 +264,7 @@
     // can reveal the second-step pain question. Formspree returns 200 on success.
     (function () {
       var form = document.getElementById('signup');
+      var form2 = document.getElementById('signup2');
       var painForm = document.getElementById('painform');
       var thanks = document.getElementById('thanks');
       var skipBtn = document.getElementById('skipBtn');
@@ -276,12 +280,25 @@
       if (form) {
         form.addEventListener('submit', function (e) {
           e.preventDefault();
+          if (window.plausible) { window.plausible('Signup'); }
           postToFormspree(form)
             .catch(function () { /* swallow — still advance so the test isn't blocked */ })
             .finally(function () {
               form.style.display = 'none';
               thanks.classList.add('show');
               thanks.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            });
+        });
+      }
+
+      if (form2) {
+        form2.addEventListener('submit', function (e) {
+          e.preventDefault();
+          if (window.plausible) { window.plausible('Signup'); }
+          postToFormspree(form2)
+            .catch(function () {})
+            .finally(function () {
+              form2.outerHTML = '<p class="sub" style="margin:0;color:var(--accent);">You\'re on the list — we\'ll be in touch.</p>';
             });
         });
       }
