@@ -1,0 +1,58 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//vouch//checkins//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:vouch-checkin-day10@arelstone
+DTSTAMP:20260610T080000Z
+DTSTART;VALUE=DATE:20260620
+DTEND;VALUE=DATE:20260621
+SUMMARY:Vouch check-in (day 10) — review signups + pain answers
+DESCRIPTION:Check Plausible (visitors + Signup conversions) and Formspree (emails + pain answers). Compare against MEASUREMENT.md thresholds. Reply to any unanswered comments.\n\nLanding: https://arelstone.github.io/vouch-landing/
+BEGIN:VALARM
+TRIGGER:-PT0M
+ACTION:DISPLAY
+DESCRIPTION:Vouch check-in (day 10)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:vouch-checkin-day15@arelstone
+DTSTAMP:20260610T080000Z
+DTSTART;VALUE=DATE:20260625
+DTEND;VALUE=DATE:20260626
+SUMMARY:Vouch check-in (day 15) — conversion rate + which channel wins
+DESCRIPTION:Mid-test read. Conversion rate so far? Which utm_source converts best (your wedge signal)? Is the pain language in answers real or thin?\n\nLanding: https://arelstone.github.io/vouch-landing/
+BEGIN:VALARM
+TRIGGER:-PT0M
+ACTION:DISPLAY
+DESCRIPTION:Vouch check-in (day 15)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:vouch-checkin-day20@arelstone
+DTSTAMP:20260610T080000Z
+DTSTART;VALUE=DATE:20260630
+DTEND;VALUE=DATE:20260701
+SUMMARY:Vouch check-in (day 20) — decide: iterate framing or push to reseller channels
+DESCRIPTION:If r/SideProject signal is weak, try a COPY.md headline variant or move to a Discord/FB reseller group. If strong, prep the concierge MVP.\n\nLanding: https://arelstone.github.io/vouch-landing/
+BEGIN:VALARM
+TRIGGER:-PT0M
+ACTION:DISPLAY
+DESCRIPTION:Vouch check-in (day 20)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:vouch-checkin-day30@arelstone
+DTSTAMP:20260610T080000Z
+DTSTART;VALUE=DATE:20260710
+DTEND;VALUE=DATE:20260711
+SUMMARY:Vouch check-in (day 30) — verdict against MEASUREMENT.md
+DESCRIPTION:Final call. >=10% signup AND >=40% real pain stories = green light for concierge MVP. Below ~5% with thin answers = stop or pivot. Write the actual numbers next to the thresholds and make the honest call.\n\nLanding: https://arelstone.github.io/vouch-landing/
+BEGIN:VALARM
+TRIGGER:-PT0M
+ACTION:DISPLAY
+DESCRIPTION:Vouch check-in (day 30)
+END:VALARM
+END:VEVENT
+END:VCALENDAR

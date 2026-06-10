@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vouch — én troværdigheds-profil der følger dig på tværs af markedspladser</title>
+  <meta name="description" content="Køber eller sælger du med fremmede? Vouch er en verificeret troværdigheds-profil der følger dig på tværs af Vinted, DBA, Trendsales og flere — så folk kan stole på dig fra dag ét." />
+
+  <!-- Privacy-friendly analytics by Plausible. "Signup"-målet sendes fra
+       formularens submit-handler nedenfor (virker med dette script-format). -->
+  <script async src="https://plausible.io/js/pa-_-KicxGGkRursd9vjstOg.js"></script>
+  <script>
+    window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+    plausible.init()
+  </script>
+
+  <!-- Open Graph: vigtigt, profilen deles i chats -->
+  <meta property="og:title" content="Vouch — din troværdigheds-profil, overalt hvor du handler" />
+  <meta property="og:description" content="Et verificeret ry der følger dig på tværs af alle markedspladser. Luk handler hurtigere med fremmede." />
+  <meta property="og:type" content="website" />
+
+  <style>
+    :root {
+      --bg: #0e0f13;
+      --card: #16181f;
+      --ink: #f4f5f7;
+      --muted: #9aa0ab;
+      --line: #262a33;
+      --accent: #4ade80;       /* trust-green */
+      --accent-ink: #04220f;
+      --tier-verified: #4ade80;
+      --tier-connected: #60a5fa;
+      --tier-claimed: #fbbf24;
+      --radius: 14px;
+      --maxw: 720px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 20px; }
+
+    header.hero { padding: 72px 0 40px; text-align: center; }
+    .eyebrow {
+      display: inline-block; font-size: 13px; letter-spacing: .04em;
+      text-transform: uppercase; color: var(--accent);
+      background: rgba(74,222,128,.08); border: 1px solid rgba(74,222,128,.25);
+      padding: 6px 12px; border-radius: 999px; margin-bottom: 22px;
+    }
+    h1 { font-size: clamp(30px, 6vw, 46px); line-height: 1.1; letter-spacing: -0.02em; margin-bottom: 18px; }
+    h1 .hl { color: var(--accent); }
+    .sub { font-size: clamp(17px, 2.6vw, 20px); color: var(--muted); max-width: 560px; margin: 0 auto 32px; }
+
+    /* CTA form */
+    form.cta { display: flex; gap: 10px; max-width: 460px; margin: 0 auto; flex-wrap: wrap; }
+    form.cta input[type="email"] {
+      flex: 1 1 220px; min-width: 0; padding: 15px 16px; font-size: 16px;
+      border-radius: 12px; border: 1px solid var(--line); background: var(--card); color: var(--ink);
+    }
+    form.cta input[type="email"]:focus { outline: none; border-color: var(--accent); }
+    button.primary {
+      flex: 0 0 auto; padding: 15px 22px; font-size: 16px; font-weight: 650;
+      border: none; border-radius: 12px; background: var(--accent); color: var(--accent-ink);
+      cursor: pointer; transition: transform .05s ease, filter .15s ease;
+    }
+    button.primary:hover { filter: brightness(1.05); }
+    button.primary:active { transform: translateY(1px); }
+    .reassure { font-size: 13px; color: var(--muted); margin-top: 12px; }
+
+    /* The badge mockup — kerne-elementet */
+    .badge-demo { margin: 54px auto 0; max-width: 380px; }
+    .badge {
+      background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 20px; text-align: left; box-shadow: 0 12px 40px rgba(0,0,0,.35);
+    }
+    .badge .row { display: flex; align-items: center; gap: 12px; }
+    .avatar {
+      width: 48px; height: 48px; border-radius: 50%; flex: 0 0 auto;
+      background: linear-gradient(135deg,#4ade80,#60a5fa); display: grid; place-items: center;
+      font-weight: 700; color: #04220f; font-size: 18px;
+    }
+    .badge .name { font-weight: 650; font-size: 16px; }
+    .badge .handle { color: var(--muted); font-size: 13px; }
+    .score { margin-left: auto; text-align: right; }
+    .score .stars { color: var(--accent); font-weight: 700; font-size: 18px; }
+    .score .count { color: var(--muted); font-size: 12px; }
+    .tiers { display: flex; gap: 8px; margin-top: 16px; flex-wrap: wrap; }
+    .tier { font-size: 12px; padding: 5px 10px; border-radius: 8px; border: 1px solid var(--line); }
+    .tier b { font-weight: 700; }
+    .tier.verified { color: var(--tier-verified); border-color: rgba(74,222,128,.3); }
+    .tier.connected { color: var(--tier-connected); border-color: rgba(96,165,250,.3); }
+    .tier.claimed { color: var(--tier-claimed); border-color: rgba(251,191,36,.3); }
+    .badge .verified-by { margin-top: 14px; font-size: 12px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 12px; }
+
+    /* Problem-sektion */
+    section { padding: 56px 0; border-top: 1px solid var(--line); }
+    section h2 { font-size: 26px; letter-spacing: -0.01em; margin-bottom: 22px; text-align: center; }
+    .points { display: grid; gap: 16px; }
+    .point { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; }
+    .point h3 { font-size: 16px; margin-bottom: 6px; }
+    .point p { color: var(--muted); font-size: 15px; }
+
+    /* Sådan virker det */
+    .steps { display: grid; gap: 14px; counter-reset: step; }
+    .step { display: flex; gap: 14px; align-items: flex-start; }
+    .step .num {
+      flex: 0 0 auto; width: 30px; height: 30px; border-radius: 50%; background: rgba(74,222,128,.12);
+      color: var(--accent); display: grid; place-items: center; font-weight: 700; font-size: 14px;
+      border: 1px solid rgba(74,222,128,.3);
+    }
+    .step .body h3 { font-size: 16px; margin-bottom: 3px; }
+    .step .body p { color: var(--muted); font-size: 15px; }
+
+    /* Final CTA */
+    .final { text-align: center; }
+    .final h2 { margin-bottom: 20px; }
+
+    footer { text-align: center; padding: 40px 0 60px; color: var(--muted); font-size: 13px; }
+    footer a { color: var(--muted); }
+
+    /* Tak / andet trin (vises efter submit) */
+    #thanks { display: none; }
+    #thanks.show { display: block; }
+    .q2 { max-width: 520px; margin: 18px auto 0; text-align: left; }
+    .q2 label { display: block; font-size: 15px; color: var(--ink); margin-bottom: 8px; }
+    .q2 textarea {
+      width: 100%; min-height: 96px; padding: 13px 14px; font-size: 15px; resize: vertical;
+      border-radius: 12px; border: 1px solid var(--line); background: var(--card); color: var(--ink);
+    }
+    .q2 textarea:focus { outline: none; border-color: var(--accent); }
+    .q2 button { margin-top: 12px; }
+    .skip { display: inline-block; margin-top: 10px; font-size: 13px; color: var(--muted); cursor: pointer; background: none; border: none; }
+  </style>
+</head>
+<body>
+
+  <div class="wrap">
+
+    <!-- ============ HERO ============ -->
+    <header class="hero">
+      <span class="eyebrow">Et ry der følger dig</span>
+      <h1>Én troværdigheds-profil der følger dig på tværs af <span class="hl">alle markedspladser</span></h1>
+      <p class="sub">
+        Dit Vinted-ry sidder fast på Vinted. Din DBA-historik sidder fast på DBA.
+        Vouch giver dig ét verificeret ry du tager med dig overalt — så en fremmed kan stole på dig fra dag ét.
+      </p>
+
+      <!-- Primær formular. Sender til Formspree (GitHub Pages har ingen backend). -->
+      <form class="cta" id="signup" action="https://formspree.io/f/mgobznba" method="POST">
+        <input type="hidden" name="_subject" value="Ny Vouch-tilmelding (DA)" />
+        <input type="hidden" name="sprog" value="dansk" />
+        <p style="display:none;"><label>Udfyld ikke dette: <input name="_gotcha" /></label></p>
+        <input type="email" name="email" placeholder="dig@email.dk" required aria-label="E-mailadresse" />
+        <button class="primary" type="submit">Få min profil</button>
+      </form>
+      <p class="reassure">Gratis ved lancering · Ingen spam · Vi skriver kun når den er klar.</p>
+
+      <!-- Andet trin: smerte-spørgsmål, vises efter submit -->
+      <div id="thanks">
+        <p class="sub" style="margin-top:36px; color: var(--accent);">Du er på listen. Et hurtigt spørgsmål — det hjælper os virkelig med at bygge det rigtige:</p>
+        <form class="q2" id="painform" action="https://formspree.io/f/mrevlyvl" method="POST">
+          <input type="hidden" name="_subject" value="Vouch smerte-svar (DA)" />
+          <label for="pain-text">Hvornår sprang du sidst fra en handel — eller blev snydt — fordi du ikke turde stole på den anden?</label>
+          <textarea id="pain-text" name="pain" placeholder="Fortæl hvad der skete…"></textarea>
+          <button class="primary" type="submit">Send</button>
+          <br /><button type="button" class="skip" id="skipBtn">Spring over</button>
+        </form>
+      </div>
+
+      <!-- ============ BADGE MOCKUP ============ -->
+      <div class="badge-demo" aria-hidden="true">
+        <div class="badge">
+          <div class="row">
+            <div class="avatar">MJ</div>
+            <div>
+              <div class="name">Maria J.</div>
+              <div class="handle">vouch.app/u/mariaj</div>
+            </div>
+            <div class="score">
+              <div class="stars">4.8 ★</div>
+              <div class="count">47 handler</div>
+            </div>
+          </div>
+          <div class="tiers">
+            <span class="tier verified"><b>31</b> verificeret</span>
+            <span class="tier connected"><b>12</b> tilkoblet</span>
+            <span class="tier claimed"><b>4</b> selvangivet</span>
+          </div>
+          <div class="verified-by">✓ 31 handler bekræftet af de markedspladser de skete på</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ============ PROBLEM ============ -->
+    <section>
+      <h2>En ærlig ny sælger ligner en svindler</h2>
+      <div class="points">
+        <div class="point">
+          <h3>Du ved aldrig om varen er i den stand de siger</h3>
+          <p>"Som ny, brugt to gange" — og så kommer der pletter og slid man ikke kunne se på billederne. Med en fremmed er der intet at gå efter.</p>
+        </div>
+        <div class="point">
+          <h3>En blank profil kan ikke skelnes fra en svindlers</h3>
+          <p>Ingen historik, ingen anmeldelser. Den ærlige nye sælger og svindleren ser fuldstændig ens ud — så du springer fra gode handler for en sikkerheds skyld.</p>
+        </div>
+        <div class="point">
+          <h3>Den der snyder kan bare starte forfra</h3>
+          <p>Bliver en konto fanget, laver de bare en ny med blank profil. Der er ingen konsekvens der følger personen videre.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SÅDAN VIRKER DET ============ -->
+    <section>
+      <h2>Sådan virker Vouch</h2>
+      <div class="steps">
+        <div class="step">
+          <div class="num">1</div>
+          <div class="body">
+            <h3>Byg din profil</h3>
+            <p>Tilkobl de markedspladser du allerede handler på, eller tilføj tidligere handler. Hver post er mærket med hvordan den er verificeret — intet er skjult.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="num">2</div>
+          <div class="body">
+            <h3>Del den hvor som helst</h3>
+            <p>Sæt din profil-link i en annonce, en DM eller en chat. Den anden ser med det samme din rigtige, verificerede historik.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="num">3</div>
+          <div class="body">
+            <h3>Den vokser med hver handel</h3>
+            <p>Når en markedsplads bekræfter en rigtig handel, bliver den til en verificeret post — den slags der tæller mest. Dit ry vokser på tværs af alle sider.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FINAL CTA ============ -->
+    <section class="final">
+      <h2>Vær blandt de første til at tage dit ry med</h2>
+      <p class="sub">Vi bygger det lige nu. Få tidlig adgang og vær med til at forme det.</p>
+      <form class="cta" id="signup2" action="https://formspree.io/f/mgobznba" method="POST">
+        <input type="hidden" name="_subject" value="Ny Vouch-tilmelding (DA)" />
+        <input type="hidden" name="sprog" value="dansk" />
+        <p style="display:none;"><label>Udfyld ikke dette: <input name="_gotcha" /></label></p>
+        <input type="email" name="email" placeholder="dig@email.dk" required aria-label="E-mailadresse" />
+        <button class="primary" type="submit">Få min profil</button>
+      </form>
+    </section>
+
+    <footer>
+      <p>Vouch · et eksperiment med bærbart ry · <a href="#">Privatliv</a></p>
+    </footer>
+  </div>
+
+  <script>
+    // Send formularer til Formspree via fetch (JSON) så brugeren bliver på siden og vi
+    // kan vise andet-trins spørgsmålet. Formspree returnerer 200 ved succes.
+    (function () {
+      var form = document.getElementById('signup');
+      var form2 = document.getElementById('signup2');
+      var painForm = document.getElementById('painform');
+      var thanks = document.getElementById('thanks');
+      var skipBtn = document.getElementById('skipBtn');
+
+      function postToFormspree(f) {
+        return fetch(f.action, {
+          method: 'POST',
+          headers: { 'Accept': 'application/json' },
+          body: new FormData(f)
+        });
+      }
+
+      if (form) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          if (window.plausible) { window.plausible('Signup'); }
+          postToFormspree(form)
+            .catch(function () { /* ignorér — gå videre alligevel så testen ikke blokeres */ })
+            .finally(function () {
+              form.style.display = 'none';
+              thanks.classList.add('show');
+              thanks.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            });
+        });
+      }
+
+      if (form2) {
+        form2.addEventListener('submit', function (e) {
+          e.preventDefault();
+          if (window.plausible) { window.plausible('Signup'); }
+          postToFormspree(form2)
+            .catch(function () {})
+            .finally(function () {
+              form2.outerHTML = '<p class="sub" style="margin:0;color:var(--accent);">Du er på listen — vi skriver til dig.</p>';
+            });
+        });
+      }
+
+      if (painForm) {
+        painForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          postToFormspree(painForm)
+            .catch(function () {})
+            .finally(function () {
+              document.querySelector('.q2').innerHTML = '<p class="sub" style="text-align:left;margin:0;">Tak — det hjælper virkelig. Vi skriver til dig.</p>';
+            });
+        });
+      }
+
+      if (skipBtn) {
+        skipBtn.addEventListener('click', function () {
+          document.querySelector('.q2').innerHTML = '<p class="sub" style="text-align:left;margin:0;">Tak — vi skriver til dig.</p>';
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

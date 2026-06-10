@@ -1,0 +1,7 @@
+{
+  "tool_name": "mcp__plugin_chrome-devtools-mcp_chrome-devtools__wait_for",
+  "tool_input_preview": "{\"text\":[\"NAME\",\"CREATED\",\"Self promotion\",\"No spam\"],\"timeout\":8000}",
+  "error": "Error: Timed out after waiting 8000ms",
+  "timestamp": "2026-06-10T11:21:01.104Z",
+  "retry_count": 1
+}
